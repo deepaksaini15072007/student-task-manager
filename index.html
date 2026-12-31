@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Task Manager</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <nav class="menu">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+    </nav>
+
+    <!-- Header -->
+    <header id="home">
+        <h1>Student Task Manager</h1>
+        <p>Manage your assignments, projects and deadlines</p>
+    </header>
+
+    <main>
+
+        <!-- Dashboard -->
+<section class="dashboard">
+
+    <div class="card stat-blue">
+        <div class="stat-top">
+            <span class="stat-icon">▤</span>
+            <span class="stat-label">Total Tasks</span>
+        </div>
+        <p id="totalTasks">0</p>
+        <small>All your tasks</small>
+    </div>
+
+    <div class="card stat-green">
+        <div class="stat-top">
+            <span class="stat-icon">✓</span>
+            <span class="stat-label">Completed</span>
+        </div>
+        <p id="completedTasks">0</p>
+        <small>Tasks completed</small>
+    </div>
+
+    <div class="card stat-orange">
+        <div class="stat-top">
+            <span class="stat-icon">◷</span>
+            <span class="stat-label">Pending</span>
+        </div>
+        <p id="pendingTasks">0</p>
+        <small>Tasks remaining</small>
+    </div>
+
+    <div class="card stat-pink">
+        <div class="stat-top">
+            <span class="stat-icon">▥</span>
+            <span class="stat-label">Progress</span>
+        </div>
+
+        <div class="progress-ring" id="progressRing">
+            <span id="progress">0%</span>
+        </div>
+
+        <small>Keep going!</small>
+    </div>
+
+</section>
+
+
+        <!-- Add New Task -->
+        <section class="add-task">
+
+            <h2>Add New Task</h2>
+
+            <input
+                type="text"
+                id="taskName"
+                placeholder="Enter task name"
+                aria-label="Task name"
+                maxlength="200"
+            >
+
+            <input
+                type="date"
+                id="taskDate"
+                aria-label="Task deadline"
+            >
+
+            <select
+                id="taskPriority"
+                aria-label="Select task priority"
+            >
+                <option value="High">High Priority</option>
+                <option value="Medium">Medium Priority</option>
+                <option value="Low">Low Priority</option>
+            </select>
+
+            <button type="button" onclick="addTask()">
+                + Add Task
+            </button>
+
+        </section>
+
+
+        <!-- My Tasks -->
+        <section class="tasks">
+
+            <h2>My Tasks</h2>
+
+            <!-- Search and Filters -->
+            <div class="filters">
+
+                <input
+                    type="search"
+                    id="searchTask"
+                    placeholder="Search tasks..."
+                    aria-label="Search tasks"
+                    oninput="filterTasks()"
+                >
+
+                <select
+                    id="filterPriority"
+                    aria-label="Filter tasks"
+                    onchange="filterTasks()"
+                >
+                    <option value="All">All Tasks</option>
+                    <option value="Pending">Pending Tasks</option>
+                    <option value="Completed">Completed Tasks</option>
+                    <option value="High">High Priority</option>
+                    <option value="Medium">Medium Priority</option>
+                    <option value="Low">Low Priority</option>
+                </select>
+
+            </div>
+
+            <!-- Task List -->
+            <div id="taskList" aria-live="polite">
+                <!-- Tasks will be added using JavaScript -->
+            </div>
+
+        </section>
+
+        <section class="about" id="about">
+            <h2>About Student Task Manager</h2>
+            <p>College and school life has many deadlines. This app keeps your assignments and projects in one place, so you know what to do first. Your tasks are saved in your own browser.</p>
+        </section>
+
+        <section class="features" id="features">
+            <h2>What you can do</h2>
+            <div class="feature-grid">
+                <article><span>📝</span><h3>Add tasks</h3><p>Set a name, deadline and priority.</p></article>
+                <article><span>⏰</span><h3>Track deadlines</h3><p>See what is overdue, due today or coming up.</p></article>
+                <article><span>🔍</span><h3>Search and filter</h3><p>Find any task in a few seconds.</p></article>
+                <article><span>📊</span><h3>See progress</h3><p>Check how much work you have finished.</p></article>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
